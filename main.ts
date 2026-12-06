@@ -20,10 +20,19 @@ const DEC4_CLOSE_USD: number = 45492.82;
 // The price call is the 4 December daily close, rounded to the dollar.
 const PRICE_USD: number = Math.round(DEC4_CLOSE_USD); // 45493
 
-const ENTRY_TEXT: string =
-  `Bitcoin closes 7 December at $${PRICE_USD.toLocaleString("en-US")}, ` +
-  `reclaiming the 4 December daily close as the 5 December capitulation ` +
-  `low holds and short-covering lifts price back to that prior close.`;
+// Pure builder: formats the entry from a validated whole-dollar price.
+function buildEntryText(priceUsd: number): string {
+  if (!Number.isInteger(priceUsd) || priceUsd <= 0) {
+    throw new Error(`Invalid derived price: ${priceUsd}`);
+  }
+  return (
+    `Bitcoin closes 7 December at $${priceUsd.toLocaleString("en-US")}, ` +
+    `reclaiming the 4 December daily close as the 5 December capitulation ` +
+    `low holds and short-covering lifts price back to that prior close.`
+  );
+}
+
+const ENTRY_TEXT: string = buildEntryText(PRICE_USD);
 
 function main(): void {
   // Output directory: /output by default; override with OUTPUT_DIR or
